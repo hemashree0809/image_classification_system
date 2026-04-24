@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .image-container {
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            max-height: 400px;
+            display: block;
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .result-label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .result-value {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .result-icon {
+            font-size: 4em;
+            margin: 15px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #666;
+        }
+        
+        .info {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Prediction Result</h1>
+        
+        <!-- Uploaded Image -->
+        <div class="image-container">
+            <img src="{{ image_path }}" alt="Uploaded Image">
+        </div>
+        
+        <!-- Result Box -->
+        <div class="result-box">
+            <div class="result-label">The image is classified as:</div>
+            
+            {% if prediction == 'cats_set' %}
+                <div class="result-icon">🐱</div>
+                <div class="result-value">CAT</div>
+            {% elif prediction == 'dogs_set' %}
+                <div class="result-icon">🐕</div>
+                <div class="result-value">DOG</div>
+            {% else %}
+                <div class="result-icon">❓</div>
+                <div class="result-value">{{ prediction }}</div>
+            {% endif %}
+        </div>
+        
+        <!-- Action Buttons -->
+        <a href="/" class="btn">Classify Another Image</a>
+        
+        <div class="info">
+            <p>🔄 This prediction was made using a Decision Tree classifier trained on image features.</p>
+        </div>
+    </div>
+</body>
+</html>
